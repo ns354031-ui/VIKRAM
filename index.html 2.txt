@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Girlfriend? ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    font-family:Arial,sans-serif;
+    overflow:hidden;
+}
+
+.box{
+    text-align:center;
+}
+
+h1{
+    color:white;
+    font-size:40px;
+}
+
+button{
+    padding:15px 35px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin:15px;
+    transition:.2s;
+}
+
+#yes{
+    background:#4CAF50;
+    color:white;
+}
+
+#no{
+    background:#f44336;
+    color:white;
+    position:absolute;
+}
+
+#message{
+    color:white;
+    font-size:28px;
+    margin-top:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h1>❤️ Will You Be My Girlfriend? ❤️</h1>
+
+    <button id="yes" onclick="yesClick()">Yes 💖</button>
+    <button id="no">No 😅</button>
+
+    <div id="message"></div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+
+function moveButton(){
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", function(e){
+    e.preventDefault();
+    moveButton();
+});
+
+function yesClick(){
+    document.getElementById("message").innerHTML =
+    "🥰 Yay! Thank You ❤️";
+}
+</script>
+
+</body>
+</html>
